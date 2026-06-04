@@ -1,0 +1,29 @@
+name: CI CD Workflow Demo
+
+# EVENT (Trigger)
+on:
+  push:
+    branches:
+      - main
+
+# JOBS
+jobs:
+  demo-job:
+    runs-on: ubuntu-latest
+
+    # STEPS
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show current directory
+        run: pwd
+
+      - name: List files
+        run: ls
+
+      - name: Make directory
+        run: mkdir my_folder
+
+      - name: Echo message
+        run: echo "I am learning Github Actions"
